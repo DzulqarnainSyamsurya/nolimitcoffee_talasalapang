@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   NO LIMIT COFFEE – TALASALAPANG POSTER IDENTITY
+   Palette: Deep Green #17463D · Warm Cream #FBEBD9 · Caution Yellow #FDB913
+   ========================================================================== */
+:root {
+  /* Core Brand Poster Tokens */
+  --nl-green: #17463D;
+  --nl-green-deep: #10332C;
+  --nl-green-soft: #1F5A4E;
+  --nl-cream: #FBEBD9;
+  --nl-cream-soft: #FFF8EE;
+  --nl-yellow: #FDB913;
+  --nl-yellow-deep: #9A6E04; /* WCAG AA >= 4.5:1 on cream/white */
+
+  /* Semantic Surfaces & Text (Light Default — Crisp 88%–92% Interactive Cards over Clear Backdrop) */
+  --bg-canvas: #F7EFE2;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-surface-solid: #FFF8EE;
+  --bg-surface-muted: rgba(242, 222, 198, 0.88);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  --bg-glass-nav: rgba(247, 239, 226, 0.16);
+  --text-primary: #102B25;
+  --text-secondary: #22423B;
+  --text-muted: #45625B;
+  --border-hairline: rgba(23, 70, 61, 0.16);
+  --border-strong: rgba(23, 70, 61, 0.30);
+
+  /* Radii & Shadows */
+  --radius-card: 18px;
+  --radius-sheet: 24px;
+  --shadow-card: 0 4px 16px -4px rgba(16, 51, 44, 0.10), 0 1px 4px 0 rgba(16, 51, 44, 0.06);
+  --shadow-float: 0 14px 32px -6px rgba(16, 51, 44, 0.34), 0 4px 12px -2px rgba(16, 51, 44, 0.16);
+
+  /* Typography */
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark {
+  /* Evening Courtyard Dark Mode (#0F241D base — High-Contrast 88%–92% Interactive Surfaces) */
+  --bg-canvas: #0F241D;
+  --bg-surface: rgba(16, 38, 31, 0.80);
+  --bg-surface-solid: #14302A;
+  --bg-surface-muted: rgba(24, 54, 46, 0.84);
+  --bg-surface-elevated: rgba(20, 48, 40, 0.92);
+  --bg-glass-nav: rgba(15, 36, 29, 0.22);
+  --text-primary: #FBEBD9;
+  --text-secondary: #E4D2BE;
+  --text-muted: #A9C4BC;
+  --border-hairline: rgba(251, 235, 217, 0.15);
+  --border-strong: rgba(251, 235, 217, 0.28);
+  --shadow-card: 0 4px 18px -2px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 14px 36px -6px rgba(0, 0, 0, 0.62);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  .font-poster {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Tabular figures for all IDR prices and quantities */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide horizontal scrollbar for sticky category navigation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Fixed cafe photo backdrop & glassmorphism readability */
+.cafe-bg-photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.glass-nav-subtle {
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cafe-bg-enter {
+  animation: backdropFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Skeleton shimmer */
+@keyframes warm-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-muted) 25%,
+    rgba(251, 235, 217, 0.45) 50%,
+    var(--bg-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: warm-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Caution-tape marquee strip */
+.caution-tape {
+  background-color: var(--nl-yellow);
+  color: var(--nl-green-deep);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area padding utility for iOS notched devices */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Thermal receipt print styles (58mm / 80mm) */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-receipt,
+  .print-receipt * {
+    visibility: visible;
+  }
+  .print-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72mm;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 4mm;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .print-qr-sheet,
+  .print-qr-sheet * {
+    visibility: visible;
+  }
+  .print-qr-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
